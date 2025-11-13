@@ -38,6 +38,17 @@
                             </DisplayTemplate>
                         </DataGridCheckColumn>
                     </DataGridColumns>
+                    <FilterMenuTemplate>
+                        @* Normally we would have custom code here to select the filter method *@
+                        @* And this code would update the filter column context. But that is not needed for reproducing this stylistic bug. *@
+                        <Autocomplete TItem="Todo"
+                                      TValue="int?"
+                                      Data="@autocompleteData"
+                                      TextField="@(x => x.Description)"
+                                      ValueField="@(x => x.Id)"
+                                      @bind-SelectedValue="@selectedValue">
+                        </Autocomplete>
+                    </FilterMenuTemplate>
                 </DataGrid>
             </CardBody>
         </Card>
@@ -49,6 +60,15 @@
     [Inject] EmployeeData EmployeeData { get; set; }
 
     private IEnumerable<Employee> inMemoryData;
+
+    private IEnumerable<Todo> autocompleteData =
+        new List<Todo>
+        {
+            new Todo() { Id = 1, Description = "Todo 1" },
+            new Todo() { Id = 2, Description = "Todo 2" },
+        };
+    
+    private int? selectedValue;
 
     protected override async Task OnInitializedAsync()
     {
